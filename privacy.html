@@ -12,9 +12,9 @@
 <p><a href="./">Skein</a></p>
 <section id="en">
 <h1>Privacy policy</h1>
-<p class="soft">Effective 29 December 2026 · <a href="#zh" lang="zh-Hans">中文</a></p>
+<p class="soft">Effective 30 December 2026 · <a href="#zh" lang="zh-Hans">中文</a></p>
 <div class="card">
-<p>Skein is an email client that runs on your own computer: on the Mac, and in a version for Windows that is being tested. It has no server of its own, its developer collects no data, and it contains no ads or analytics. Your mail travels only between your mail provider and your computer, unless you connect an AI service yourself or let other programs on this computer use Skein.</p>
+<p>Skein is an email client that runs on your own computer: on the Mac, and in a version for Windows that is being tested. It has no server of its own, its developer collects no data, and it contains no ads or analytics. Your mail travels only between your mail provider and your computer.</p>
 </div>
 
 <h2>What data Skein uses</h2>
@@ -23,19 +23,21 @@
 <ul>
   <li>show, search and store your mail on your computer, and notify you of new mail;</li>
   <li>mark and move mail, also to Trash, when you do so or as the rules you set up say;</li>
-  <li>permanently delete the messages you choose, or everything in Trash or Junk. Skein asks you each time before it does this; neither a rule nor the AI assistant can do it on its own;</li>
+  <li>permanently delete the messages you choose, or everything in Trash or Junk. Skein asks you each time before it does this; a rule cannot do it on its own;</li>
   <li>send the mail you write, and keep its sent copy.</li>
 </ul>
+
+<h2>How data is protected on the way</h2>
+<p>Skein talks to your mail providers only over connections encrypted with TLS, both to receive and to send. It never falls back to an unencrypted connection. A certificate that your computer does not trust is accepted only if you confirm it yourself. When you sign in to Google or Microsoft, this happens in your browser, over HTTPS, and Skein does not see the password you enter there.</p>
 
 <h2>Where data is kept</h2>
 <p>This describes the Mac. On Windows, mail, settings and logs are kept in <code>%LOCALAPPDATA%\app.skeinmail.windows</code>; sign-in data is encrypted there as well, with a key that Windows holds for your user account. Everything else is the same.</p>
 <ul>
   <li>Mail, attachments, drafts and settings are kept on your Mac in <code>~/Library/Application Support/app.skeinmail.mac</code>, protected by your Mac user account. We recommend turning on FileVault, which encrypts the whole disk.</li>
   <li>Sign-in data (tokens from Google or Microsoft, authorization codes, passwords) is stored encrypted in the same place, with a key held by the Mac’s Secure Enclave, or in the system keychain on Macs without one.</li>
-  <li>Your conversation with the AI assistant, and the note it is condensed into, are also kept only on this Mac, in the same place. Mail and attachments that the assistant reads for an answer are not stored a second time, but answers and drafts in the conversation can repeat parts of them.</li>
-  <li>A file you save with “Export Settings” contains your mail addresses, signatures, rules, templates, projects and lists of senders, but no passwords, keys, mail or conversation. It is saved only where you choose.</li>
+  <li>A file you save with “Export Settings” contains your mail addresses, signatures, rules, templates, projects and lists of senders, but no passwords and no mail. It is saved only where you choose.</li>
   <li>Logs are kept in <code>~/Library/Logs/app.skeinmail.mac</code>. They record only how Skein itself is running, and never contain mail addresses, subjects, message text or passwords. Skein never sends logs, crash reports or diagnostics by itself.</li>
-  <li>What exists only on this Mac (drafts, settings, rules, projects and so on) is backed up once a day in the same place. At most three backups are kept, and they do not contain your conversation with the AI assistant. If the mail database is damaged, the damaged file is kept for 30 days and then deleted; it may contain mail and conversation from that time. The full copy made before an update of Skein is deleted once the new version has worked for 7 days.</li>
+  <li>What exists only on this Mac (drafts, settings, rules, projects and so on) is backed up once a day in the same place. At most three backups are kept. If the mail database is damaged, the damaged file is kept for 30 days and then deleted; it may contain mail from that time. The full copy made before an update of Skein is deleted once the new version has worked for 7 days.</li>
   <li>The developer has no copy of this data and no way to get one.</li>
 </ul>
 
@@ -46,30 +48,20 @@
   <li><b>Finding mail settings</b>: for an address Skein does not know, it asks that domain and Mozilla’s public directory for the server settings. Only the part after the @ is sent, never the full address.</li>
   <li><b>Remote pictures and links</b>: pictures are not loaded by default. When you choose to show pictures, open a link or unsubscribe, the website concerned is contacted.</li>
   <li><b>Checking for a new version</b>: after it starts, and then once a day, Skein reads a small file with the latest version number from its home page, which is hosted on GitHub. The request contains only the word “Skein” and the version you are using: no identifier, no address and nothing else about you. As with any web page, GitHub can see your network address. Skein does not download or install anything by itself. You can turn it off in Skein’s settings.</li>
-  <li><b>An AI service you connect yourself (optional)</b>: there is none by default; you have to choose the service and enter your own key, and Skein tells you beforehand what will be sent. The next section describes it.</li>
 </ul>
 
-<h2>If you connect an AI service</h2>
-<p>Mail content, including mail from Gmail, is sent only after you have agreed by connecting the service. It goes directly from your computer to the service you chose, not through the developer, and is subject to that service’s privacy policy; please check how it uses what it receives before you connect it. With a model that runs on your own computer, nothing leaves the computer. When you have just connected it, content is sent only when you ask for something. In detail:</p>
-<ul>
-  <li><b>Summaries and the review of an exchange</b>: the sender, recipients, subject, date and text of the mail concerned. If you turn on automatic summaries, this is sent when you open a mail or when new mail arrives, without asking each time; junk mail is never sent automatically.</li>
-  <li><b>Translation</b>: happens only when you ask for it, and is normally done by macOS on this Mac (the Windows version has no such translation and can only use the AI service). The subject and text of the mail are sent only if you choose the AI service for translation in the settings, or if you leave that setting on automatic and macOS cannot translate the mail. If you choose macOS there, nothing is sent.</li>
-  <li><b>Filling in a rule from one sentence</b>: that sentence, the names of your mailboxes and folders, and what the form already says; if you started from a mail, also its sender, its subject and the words you selected.</li>
-  <li><b>The assistant</b>: with each message you send it go your words and the pictures you add, the conversation so far, your mail addresses and names, and what is in front of you: who the open or selected mails are from and what their subjects are, whose correspondence you are viewing, and the draft you are writing. To answer you, the assistant searches and reads by itself in Skein: mail (including sent mail), attachments, contacts, drafts, templates, rules and settings. What it reads is sent to the service as well. It cannot get at passwords or keys, cannot see files outside Skein, opens no links and loads no remote pictures. Sending, moving or deleting mail and changing settings happen only after you confirm them; permanent deletion can only be confirmed by you in Skein’s own window. When the conversation gets long, its earlier part is sent to the service once more to be condensed into a note.</li>
-</ul>
-<p>If the address you enter for the service begins with http://, the content and your key travel unencrypted, which is only suitable for a service on your own local network. You can disconnect the service at any time in Settings › AI Assistant.</p>
+<p>Skein has no connection to any AI service, and mail is not sent to one.</p>
 
-<h2>If you let other programs use Skein</h2>
-<p>In Settings › AI Assistant you can let other programs on this Mac, such as Claude Code or Codex, use Skein. This is off by default. When it is on, programs running under your Mac user account can connect and, depending on what you allow, search and read mail, attachments, contacts, drafts, templates, rules and settings, or also write drafts, add files to drafts and save attachments to your Downloads folder. Sending, moving or deleting mail still needs your confirmation in Skein. These programs cannot read your conversation with the AI assistant.</p>
-<p>Skein hands the content to that program on this Mac only, not over a network. What the program does with the mail it reads, and whether it sends it to an AI service of its own, is up to that program; please see its privacy policy. Turning the switch off ends all connections at once.</p>
+<h2>Translation on your Mac</h2>
+<p>When you ask Skein to translate a mail, macOS does this on your Mac (macOS 15 or later). The mail does not leave your computer for this. The first time, macOS may ask whether it should download the language from Apple. The translation is kept on your Mac together with the mail and is deleted with it. The Windows version has no translation.</p>
 
 <h2>Limited use of Google user data</h2>
 <p>Skein’s use and transfer to any other app of information received from Google APIs will adhere to the <a href="https://developers.google.com/terms/api-services-user-data-policy">Google API Services User Data Policy</a>, including the Limited Use requirements. In particular, this data is</p>
 <ul>
   <li>used only to provide and improve the mail features you see in the app;</li>
   <li>never used for advertising, never sold, and never used to determine credit-worthiness or for lending;</li>
-  <li>not transferred to others, except where that is necessary for a feature you use and you have agreed to it (an AI service you connect, programs you allow), or where the law requires it;</li>
-  <li>not used to develop, improve or train generalized or non-personalized AI or machine learning models, as far as it is obtained through Google Workspace APIs;</li>
+  <li>not transferred to others, except to deliver the mail you send, or where the law requires it;</li>
+  <li>not used to develop, improve or train generalized or non-personalized AI or machine learning models;</li>
   <li>not read by the developer, who has no way to do so.</li>
 </ul>
 
@@ -77,7 +69,6 @@
 <ul>
   <li>Removing a mailbox in Skein’s settings deletes its mail, attachments, drafts and sign-in data from this Mac. The backups are updated as well, and a damaged file that is still kept is deleted at once. Mail at your provider is not affected.</li>
   <li>Mail that you permanently delete in Skein is deleted from the mail server and from this computer, and cannot be recovered. The daily backups contain no mail; a full copy made before an update may still contain it until that copy is deleted, after 7 days.</li>
-  <li>Your conversation with the AI assistant is never deleted by itself, and it stays when you remove a mailbox. Choose “Clear Chat History” in the assistant’s panel, or disconnect the AI service, and the conversation and its note are both deleted.</li>
   <li>To withdraw Skein’s access to your Google Account, remove Skein on Google’s <a href="https://myaccount.google.com/permissions">third-party access page</a>.</li>
   <li>Deleting the folder named above removes the mail, settings and encrypted sign-in data that Skein keeps.</li>
 </ul>
@@ -89,10 +80,10 @@
 <hr>
 <section id="zh" lang="zh-Hans">
 <h1>隐私政策</h1>
-<p class="soft">2026 年 12 月 29 日起生效 · <a href="#en">English</a></p>
+<p class="soft">2026 年 12 月 30 日起生效 · <a href="#en">English</a></p>
 
 <div class="card">
-<p>Skein 是装在你电脑上的邮件应用，有 Mac 版和正在测试的 Windows 版。它没有自己的服务器，开发者不收集任何数据，应用里没有广告和统计。你的邮件只在你的邮箱服务商和你的电脑之间传送，除非你自己接入 AI 服务，或者允许这台电脑上的其他程序使用 Skein。</p>
+<p>Skein 是装在你电脑上的邮件应用，有 Mac 版和正在测试的 Windows 版。它没有自己的服务器，开发者不收集任何数据，应用里没有广告和统计。你的邮件只在你的邮箱服务商和你的电脑之间传送。</p>
 </div>
 
 <h2>Skein 使用哪些数据</h2>
@@ -101,19 +92,21 @@
 <ul>
   <li>在你的电脑上显示、搜索和保存邮件，有新邮件时通知你；</li>
   <li>按你的操作或你设定的规则标记和移动邮件，包括移到“已删除”；</li>
-  <li>永久删除你选中的邮件，或者清空“已删除”和垃圾邮件。每次都会先问你；规则和 AI 助手不能自己这样做；</li>
+  <li>永久删除你选中的邮件，或者清空“已删除”和垃圾邮件。每次都会先问你；规则不能自己这样做；</li>
   <li>发送你写的邮件，并保存已发送的副本。</li>
 </ul>
+
+<h2>数据在传输时怎样保护</h2>
+<p>Skein 收信和发信时，只用经过 TLS 加密的连接和你的邮箱服务商通信。它不会改用不加密的连接；系统不信任的证书，要你自己确认才会接受。登录谷歌和微软账号是在你的浏览器里通过 HTTPS 进行的，Skein 看不到你在那里输入的密码。</p>
 
 <h2>数据存在哪里</h2>
 <p>下面按 Mac 写。在 Windows 上，邮件、设置和日志都在 <code>%LOCALAPPDATA%\app.skeinmail.windows</code> 里，登录信息同样加密保存，密钥由 Windows 为你的账户保管。其他内容相同。</p>
 <ul>
   <li>邮件、附件、草稿和设置存在你 Mac 的 <code>~/Library/Application Support/app.skeinmail.mac</code> 里。它们由你的 Mac 账户保护；建议打开系统的“文件保险箱”，给整个磁盘加密。</li>
   <li>登录信息（谷歌、微软给的登录凭证，授权码，密码）加密后存在同一位置，密钥由这台 Mac 的安全芯片保管；没有安全芯片的 Mac 存在系统钥匙串里。</li>
-  <li>你和 AI 助手的对话，以及由它压缩成的备忘，也只存在这台 Mac 的同一位置。助手为了回答而读过的邮件和附件不会另存一份，但对话里的回答和草稿可能重复其中的内容。</li>
-  <li>你用“导出设置”存下的文件里，有你的邮箱地址、签名、规则、模板、项目和发件人名单，没有密码、密钥、邮件和对话。它只存到你选的位置。</li>
+  <li>你用“导出设置”存下的文件里，有你的邮箱地址、签名、规则、模板、项目和发件人名单，没有密码和邮件。它只存到你选的位置。</li>
   <li>日志在 <code>~/Library/Logs/app.skeinmail.mac</code> 里，只记录 Skein 自己的运行情况，不写邮箱地址、主题、正文和密码。Skein 不会自动发送日志、崩溃报告或诊断信息。</li>
-  <li>草稿、设置、规则、项目等只在本机的内容，每天在同一位置另存一份备份，最多留 3 份，不含和 AI 助手的对话。邮件数据损坏时，损坏的文件会留 30 天再删除，里面可能有那时的邮件和对话。更新 Skein 前的完整备份，在新版本正常使用 7 天后删除。</li>
+  <li>草稿、设置、规则、项目等只在本机的内容，每天在同一位置另存一份备份，最多留 3 份。邮件数据损坏时，损坏的文件会留 30 天再删除，里面可能有那时的邮件。更新 Skein 前的完整备份，在新版本正常使用 7 天后删除。</li>
   <li>开发者没有这些数据的副本，也无法取得。</li>
 </ul>
 
@@ -124,30 +117,20 @@
   <li><b>查找邮箱设置</b>：添加不认识的邮箱时，用地址里 @ 后面的域名向该域名和 Mozilla 的公开目录查询服务器设置，不发送完整地址。</li>
   <li><b>外部图片和链接</b>：默认不加载图片。你选择显示图片、打开链接或退订时，会连接对方的网站。</li>
   <li><b>检查新版本</b>：启动后和之后每天一次，从 Skein 的主页（放在 GitHub 上）读一个写着最新版本号的小文件。请求里只有“Skein”和你正在用的版本号，没有编号、地址或其他关于你的信息；和打开任何网页一样，GitHub 能看到你的网络地址。Skein 不会自己下载或安装。可以在 Skein 的设置里关闭“自动检查新版本”。</li>
-  <li><b>你自己接入的 AI 服务（可选）</b>：默认没有，要你自己选择服务并填写密钥，Skein 会先说明将发送什么。发出的内容见下一节。</li>
 </ul>
 
-<h2>接入 AI 服务以后</h2>
-<p>邮件内容（包括从 Gmail 收到的）只在你同意并接入以后才会发送，直接从你的电脑发给你选的那家服务，不经过开发者，由那家服务的隐私政策约束。请在接入前看清它怎样使用收到的内容。用在自己电脑上运行的模型时，内容不离开你的电脑。刚接入时，只有你要求了才会发送。具体是：</p>
-<ul>
-  <li><b>总结、往来回顾</b>：发送相关邮件的收发件人、主题、日期和正文。如果你打开了自动总结，打开邮件时或收到新邮件时就会发送，不再逐封询问；垃圾邮件不会自动发送。</li>
-  <li><b>翻译</b>：只在你点了翻译时进行，平时由 macOS 在这台 Mac 上完成（Windows 版没有这项，只能用 AI 服务）。设置里选了用 AI 服务，或者选的是“自动”而 macOS 翻译不了时，才发送这封邮件的主题和正文；选了“macOS”就不会发送。</li>
-  <li><b>用一句话填写收信规则</b>：发送这句话、邮箱和文件夹的名字、表单里已填的内容；从一封邮件里打开时，还有它的发件人、主题和你选中的文字。</li>
-  <li><b>助手</b>：你发一条消息时，会发送你写的话和你放进去的图片、这次对话之前的内容、你的邮箱地址和名字，以及你眼前的东西：打开或选中的邮件是谁发的、什么主题，正在看谁的往来，正在写的草稿。为了回答你，助手会自己在 Skein 里查找和阅读邮件（包括已发送的）、附件、联系人、草稿、模板、规则和设置，读到的内容也会发给这家服务。助手拿不到密码和密钥，看不到 Skein 以外的文件，不打开链接，也不加载外部图片。发送、移动、删除邮件和修改设置，都要你点了确认才会做；永久删除只能由你自己在 Skein 的窗口里确认。对话变长以后，前面的部分会再发给这家服务一次，请它压缩成一份备忘。</li>
-</ul>
-<p>如果你填写的服务地址以 http:// 开头，邮件内容和密钥在路上不加密，只适合你自己局域网里的服务。随时可以在“设置 › AI 助手”里断开。</p>
+<p>Skein 不连接任何 AI 服务，也不会把邮件发给 AI 服务。</p>
 
-<h2>允许其他程序使用 Skein 以后</h2>
-<p>在“设置 › AI 助手”里，你可以让这台 Mac 上的其他程序（例如 Claude Code、Codex）使用 Skein。默认是关闭的。打开以后，用你的 Mac 账户运行的程序可以连接，按你选的权限查找和阅读邮件、附件、联系人、草稿、模板、规则和设置，或者还能写草稿、把文件附到草稿里、把附件存到“下载”文件夹。发送、移动、删除邮件仍然要你在 Skein 里点确认。它们看不到你和 AI 助手的对话。</p>
-<p>Skein 只在这台 Mac 上把内容交给那个程序，不通过网络。那个程序怎样使用读到的邮件、会不会发给它自己的 AI 服务，由它决定，请看它的隐私政策。关闭这个开关，所有连接立即断开。</p>
+<h2>在你的 Mac 上翻译</h2>
+<p>你要求翻译一封邮件时，由 macOS 在你的 Mac 上完成（需要 macOS 15 或更新版本），邮件不会因此离开你的电脑。第一次翻译某种语言时，macOS 可能会问你是否从 Apple 下载它。译文和邮件一起存在你的 Mac 上，也随邮件一起删除。Windows 版没有翻译。</p>
 
 <h2>谷歌用户数据的使用限制</h2>
 <p>Skein 使用和转移从 Google API 获得的信息时，遵守<a href="https://developers.google.com/terms/api-services-user-data-policy">《Google API 服务用户数据政策》</a>，包括其中的“有限使用”要求。具体来说：</p>
 <ul>
   <li>只用来提供和改进你在应用里看得见的邮件功能；</li>
   <li>不用于广告，不出售，不用来判断信用或放贷；</li>
-  <li>不会转给别人，除了为你使用的功能所必需、并且你已经同意的情况（你自己接入的 AI 服务、你允许的程序），或者法律要求；</li>
-  <li>通过 Google Workspace API 获得的数据，不用来开发、改进或训练通用的 AI 或机器学习模型；</li>
+  <li>不会转给别人，除了把你写的邮件发给收件人，或者法律要求；</li>
+  <li>不用来开发、改进或训练通用的 AI 或机器学习模型；</li>
   <li>开发者不会、也没有办法阅读你的邮件。</li>
 </ul>
 
@@ -155,7 +138,6 @@
 <ul>
   <li>在 Skein 的设置里移除邮箱，就会删除这台 Mac 上这个邮箱的邮件、附件、草稿和登录信息，备份也会一并更新，留着的损坏文件会立即删除。服务商那边的邮件不受影响。</li>
   <li>你在 Skein 里永久删除的邮件，会从邮箱服务器和这台电脑上一起删掉，不能恢复。那之前的备份里不含邮件；更新前的完整备份可能还有它，最多 7 天后删除。</li>
-  <li>你和 AI 助手的对话不会自动删除，移除邮箱时也会留着。在助手面板里点“清理对话记录”，或者断开 AI 服务，对话和备忘就会一起删除。</li>
   <li>想收回 Skein 对谷歌账号的访问权限，请到<a href="https://myaccount.google.com/permissions">谷歌账号的第三方访问页面</a>删除 Skein。</li>
   <li>删除上面写的那个文件夹，就会清除 Skein 保存的邮件、设置和加密的登录信息。</li>
 </ul>
